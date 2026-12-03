@@ -181,6 +181,7 @@ internal object TreeCapture {
                         }
                         break
                     }
+                    st.partial = true
                     continue
                 }
                 refreshTyped(root, st)
