@@ -545,6 +545,7 @@ class FakeRemoteServer {
           'clientDeviceId': peer.id,
           'clientIdentityKey': devices[peer.id]!.descriptor['identityKey'],
           'authorization': 'account',
+          'preferredTransports': ['relay'],
           if (attach) ..._assign(link, host.id, peer.id),
         });
         if (attach) _assign(link, peer.id, host.id);
