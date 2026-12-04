@@ -85,27 +85,29 @@ class _TerminalPageState extends ConsumerState<TerminalPage> {
     final input = await showAppSheet<_TerminalInputAction>(
       context,
       isScrollControlled: true,
-      onRouteChanged: (route, _) => sheetClosed = route.completed,
-      builder: (sheet) => SheetNavigator(
-        root: (_) => _TabActions(
-          title: tab.title.isEmpty ? appL10n.botsTerminal : tab.title,
-          onKeyboard: canInput ? () => Navigator.of(sheet).pop(_TerminalInputAction.keyboard) : null,
-          onPaste: canInput ? () => Navigator.of(sheet).pop(_TerminalInputAction.paste) : null,
-          onRename: () {
-            Navigator.of(sheet).pop();
-            unawaited(_rename(tab));
-          },
-          loadShells: workspace.shells,
-          onNew: (shell) {
-            Navigator.of(sheet).pop();
-            unawaited(workspace.newTerminal(shellPath: shell?.path));
-          },
-          onClose: () {
-            Navigator.of(sheet).pop();
-            unawaited(_close(tab));
-          },
-        ),
-      ),
+      builder: (sheet) {
+        sheetClosed = ModalRoute.of(sheet)!.completed;
+        return SheetNavigator(
+          root: (_) => _TabActions(
+            title: tab.title.isEmpty ? appL10n.botsTerminal : tab.title,
+            onKeyboard: canInput ? () => Navigator.of(sheet).pop(_TerminalInputAction.keyboard) : null,
+            onPaste: canInput ? () => Navigator.of(sheet).pop(_TerminalInputAction.paste) : null,
+            onRename: () {
+              Navigator.of(sheet).pop();
+              unawaited(_rename(tab));
+            },
+            loadShells: workspace.shells,
+            onNew: (shell) {
+              Navigator.of(sheet).pop();
+              unawaited(workspace.newTerminal(shellPath: shell?.path));
+            },
+            onClose: () {
+              Navigator.of(sheet).pop();
+              unawaited(_close(tab));
+            },
+          ),
+        );
+      },
     );
     if (input == null) return;
     await sheetClosed;
