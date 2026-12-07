@@ -1696,6 +1696,9 @@ class ChatController extends Notifier<ChatState> {
     return settled.future.whenComplete(remove);
   }
 
+  /// Whether [requestId] is the prompt whose outcome the Host has not reported yet.
+  bool awaitingPromptOutcome(String requestId) => _unsettled?.requestId == requestId;
+
   /// The stop key. What waits in the inbox then goes right away, as if the
   /// turn had ended: DSH keeps the inbox across a stop but starts no turn
   /// for it, so the last waiting prompt is taken out and put back, which
@@ -2140,16 +2143,16 @@ class ChatController extends Notifier<ChatState> {
       state = state.copyWith(error: appL10n.stateChatNoEarlierHistory);
       return null;
     }
-    return _forkAt(cut, action: action, operation: operation);
+    return _forkAt(cut, action: action, operation: operation, bumpTitle: false);
   }
 
-  Future<ForkOutcome?> _forkAt(int cut, {String? action, _ChatOperation? operation}) async {
+  Future<ForkOutcome?> _forkAt(int cut, {String? action, _ChatOperation? operation, bool bumpTitle = true}) async {
     final client = operation?.client ?? _client;
     if (client == null) return null;
     final owner = operation ?? _ChatOperation(ref, client, _syncScope);
     if (!_currentOperation(owner)) return null;
     try {
-      final outcome = await client.forkAt(sessionId, cut, sourceTitle: state.title);
+      final outcome = await client.forkAt(sessionId, cut, sourceTitle: state.title, bumpTitle: bumpTitle);
       return _currentOperation(owner) ? outcome : null;
     } catch (e) {
       if (!_currentOperation(owner)) return null;
