@@ -36,6 +36,7 @@ import '../settings/settings_screen.dart';
 import '../share_code/share_code_host.dart';
 import '../star/star_prompt_host.dart';
 import '../theme/theme.dart';
+import '../update/update_launch_check.dart';
 import '../wallpaper/wallpaper_backdrop.dart';
 import '../web/local_web_screen.dart';
 import 'adaptive/adaptive_layout.dart';
@@ -342,6 +343,7 @@ class _HomeShellState extends ConsumerState<HomeShell> with TickerProviderStateM
                         ],
                       ],
                       // Daily update check + install resume (draws nothing).
+                      const UpdateLaunchCheck(),
                       // 公测版: once in a while, an invitation to star the project (draws nothing).
                       StarPromptHost(drawer: _drawer, quickPanel: _quickPanel),
                       // App links / shared files: routes them to their feature (draws nothing).

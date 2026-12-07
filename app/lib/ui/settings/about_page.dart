@@ -17,6 +17,7 @@ import '../shell/brand_mark.dart';
 import '../shell/page_frame.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
+import '../update/update_tiles.dart';
 import 'settings_widgets.dart';
 
 /// The installed version as the app shows it: `1.3.0 (11231420)`.
@@ -44,6 +45,7 @@ class AboutPage extends ConsumerWidget {
               spot: Spots.version,
               value: Text(version, style: AppType.tabular(theme.textTheme.bodyMedium!)),
             ),
+            const AppUpdateTiles(),
             SettingsTile(
               spot: Spots.licenses,
               onTap: () => showLicensePage(
