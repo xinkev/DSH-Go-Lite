@@ -104,7 +104,7 @@ void main() {
     expect(_container(tester).read(currentSessionProvider), 's1');
   });
 
-  testWidgets('编辑后重发: measured after the text went into the composer', (tester) async {
+  testWidgets('编辑后重发: quiet, the text waits in the composer and no toast covers it', (tester) async {
     const prompt = '第一行：重试的间隔\n第二行：超时的设置\n第三行：日志里看到的';
     await _pump(tester, prompt: prompt);
     await tester.longPress(find.textContaining('第一行'));
@@ -114,10 +114,12 @@ void main() {
     await tester.tap(find.widgetWithText(SettingsTile, '编辑后重发'));
     await pumpFrames(tester);
 
+    // The tail is gone and the edit is just a draft: the chat reads as one
+    // conversation, so there is nothing to announce and no way back to offer.
     expect(_container(tester).read(currentSessionProvider), 'fork-session');
-    expect(find.text('正在编辑，发送后保留为新版本'), findsOneWidget);
-    // The three lines grew the composer; the toast still clears it.
-    expect(_gap(tester), greaterThanOrEqualTo(composerToastGap - 0.5));
+    expect(find.text('正在编辑，发送后保留为新版本'), findsNothing);
+    expect(find.byType(SnackBar), findsNothing);
+    expect(find.textContaining('第一行'), findsWidgets);
   });
 
   for (final brightness in Brightness.values) {

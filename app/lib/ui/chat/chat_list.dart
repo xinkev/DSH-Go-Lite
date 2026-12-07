@@ -1476,8 +1476,8 @@ class _ChatListState extends ConsumerState<ChatList> with SingleTickerProviderSt
       if (outcome == null || !current()) return;
       await _recordVersion(host, item, outcome, edited: true);
       if (!current()) return;
-      final attached = item.images.isNotEmpty || item.files.isNotEmpty;
-      _openFork(outcome, messenger, attached ? appL10n.chatOpenedInNewChatReattach : appL10n.chatOpenedInNewChat);
+      // 编辑后重发:分叉只在数据层发生,界面上还是同一个对话——不提示、不跳转。
+      _openFork(outcome, messenger, null);
       compose?.call(withoutAppNotes(item.text));
     } finally {
       if (mounted) _clearBuiltRows(() => _forkingId = null);
@@ -1494,14 +1494,17 @@ class _ChatListState extends ConsumerState<ChatList> with SingleTickerProviderSt
         edited: edited,
       );
 
-  /// Switches to the fork; the toast offers the way back.
-  void _openFork(ForkOutcome outcome, ScaffoldMessengerState? messenger, String message) {
+  /// Switches to the fork; a null [message] stays quiet, for an in-place edit
+  /// where only a left-behind queue is worth saying out loud.
+  void _openFork(ForkOutcome outcome, ScaffoldMessengerState? messenger, String? message) {
     final source = widget.sessionId;
     final current = ref.read(currentSessionProvider.notifier);
     unawaited(ref.read(sessionsProvider.notifier).refresh());
     current.select(outcome.sessionId);
     final left = outcome.leftQueued;
-    final text = left == 0 ? message : appL10n.chatForkQueuedLeft(message, left);
+    if (message == null && left == 0) return;
+    final shown = message ?? appL10n.chatOpenedInNewChat;
+    final text = left == 0 ? shown : appL10n.chatForkQueuedLeft(shown, left);
     void back() => current.select(source);
     if (widget.onToast case final toast?) {
       toast(text, actionLabel: appL10n.chatReturnToOriginal, onAction: back);
