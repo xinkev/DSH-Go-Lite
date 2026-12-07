@@ -112,9 +112,9 @@ void main() {
     await tester.tap(find.widgetWithText(SettingsTile, '编辑后重发'));
     await pumpFrames(tester);
 
-    // The tail is gone and the edit is just a draft: the chat reads as one
-    // conversation, so there is nothing to announce and no way back to offer.
-    expect(_container(tester).read(currentSessionProvider), 'fork-session');
+    // Nothing has been cut yet: the edit is only text in the composer, so the
+    // chat stays as it was and there is nothing to announce.
+    expect(_container(tester).read(currentSessionProvider), 's1');
     expect(find.text('正在编辑，发送后保留为新版本'), findsNothing);
     expect(find.byType(SnackBar), findsNothing);
     expect(find.textContaining('第一行'), findsWidgets);

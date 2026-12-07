@@ -8,6 +8,7 @@ import 'package:dsh_app/ui/chat/chat_screen.dart';
 import 'package:dsh_app/ui/chat/dsh_ui/dsh_ui_model.dart' show dshUiPlainText;
 import 'package:dsh_app/ui/common/segmented_pill.dart';
 import 'package:dsh_app/ui/settings/settings_widgets.dart' show SettingsTile;
+import 'package:dsh_app/ui/theme/app_icons.dart';
 import 'package:dsh_app/ui/share/share_panel.dart';
 import 'package:dsh_client/dsh_client.dart';
 import 'package:flutter/material.dart';
@@ -370,7 +371,7 @@ void main() {
   });
 
   group('prompt actions', () {
-    testWidgets('edit and resend: fork, switch, text back in the composer', (tester) async {
+    testWidgets('edit and resend: the text comes back, the cut waits for send', (tester) async {
       _platform(tester);
       final harness = ChatHarness(session: 's1', states: {'s1': _conversation()});
       await _pump(tester, harness);
@@ -384,16 +385,15 @@ void main() {
       await tester.tap(find.widgetWithText(SettingsTile, '编辑后重发'));
       await pumpFrames(tester);
 
-      expect(harness.controllers['s1']!.edited, [1]);
+      // 切点等到发送才发生:现在只是把原文放回输入框,对话还是原来那个。
+      expect(harness.controllers['s1']!.edited, isEmpty);
       final container = ProviderScope.containerOf(tester.element(find.byType(ChatScreen)));
-      expect(container.read(currentSessionProvider), 'fork-session');
-      expect(container.read(draftStoreProvider).drafts['s1']!.text, '原对话草稿');
+      expect(container.read(currentSessionProvider), 's1');
       expect(_composerTexts(tester), contains('帮我看看测试为什么失败'));
-      expect(harness.controllers['fork-session']!.sent, isEmpty);
       expect(find.text('正在编辑，发送后保留为新版本'), findsNothing);
     });
 
-    testWidgets('a failed fork stays put', (tester) async {
+    testWidgets('a failed cut keeps the chat and gives the text back', (tester) async {
       _platform(tester);
       final harness = ChatHarness(session: 's1', states: {'s1': _conversation()});
       await _pump(tester, harness);
@@ -402,9 +402,14 @@ void main() {
       await pumpFrames(tester);
       await tester.tap(find.widgetWithText(SettingsTile, '编辑后重发'));
       await pumpFrames(tester);
+      await tester.enterText(find.byType(TextField), '改一下这条提问');
+      await tester.pump();
+      await tester.tap(find.byIcon(AppIcons.send));
+      await pumpFrames(tester);
       final container = ProviderScope.containerOf(tester.element(find.byType(ChatScreen)));
       expect(container.read(currentSessionProvider), 's1');
-      expect(_composerTexts(tester), isNot(contains('帮我看看测试为什么失败')));
+      expect(harness.controllers['s1']!.sent, isEmpty);
+      expect(_composerTexts(tester), contains('改一下这条提问'));
     });
 
     testWidgets('a queued message offers copy and select only', (tester) async {

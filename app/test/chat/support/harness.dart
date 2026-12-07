@@ -267,8 +267,8 @@ class FakeChatController extends ChatController {
   final forkActions = <String>[];
 
   @override
-  Future<ForkOutcome?> forkBeforePrompt(UserChatItem item, {String? action}) async {
-    edited.add(item.seq);
+  Future<ForkOutcome?> forkBeforeSeq(int seq, {String? action}) async {
+    edited.add(seq);
     forkActions.add(action ?? '分叉失败');
     return forkOutcome;
   }

@@ -129,7 +129,8 @@ class ChatList extends ConsumerStatefulWidget {
   /// "编辑后重发" on a sent message: called with its text once the fork that
   /// ends just before it is open; the screen puts the text into the composer.
   /// Null leaves the action out.
-  final ValueChanged<String>? onEditPrompt;
+  /// "编辑后重发": (the prompt's seq, its text). The cut waits for the send.
+  final void Function(int seq, String text)? onEditPrompt;
 
   /// 「重新回答」: called once the fork that ends just before the last prompt
   /// is open and selected, with that prompt's text and images; the screen
@@ -1458,30 +1459,12 @@ class _ChatListState extends ConsumerState<ChatList> with SingleTickerProviderSt
     }
   }
 
-  Future<void> _editPrompt(UserChatItem item) async {
-    if (_forkingId != null || _regeneratingId != null) return;
-    final messenger = ScaffoldMessenger.maybeOf(context);
-    final compose = widget.onEditPrompt;
-    final host = ref.read(activeHostProvider);
-    final selected = ref.read(currentSessionProvider.notifier).selectionRevision;
-    final client = ref.read(activeConnectionProvider).value?.client;
-    bool current() =>
-        mounted &&
-        ref.read(activeHostProvider) == host &&
-        ref.read(currentSessionProvider.notifier).selectionRevision == selected &&
-        identical(ref.read(activeConnectionProvider).value?.client, client);
-    _clearBuiltRows(() => _forkingId = 'edit:${item.seq}');
-    try {
-      final outcome = await ref.read(chatProvider(widget.sessionId).notifier).forkBeforePrompt(item);
-      if (outcome == null || !current()) return;
-      await _recordVersion(host, item, outcome, edited: true);
-      if (!current()) return;
-      // 编辑后重发:分叉只在数据层发生,界面上还是同一个对话——不提示、不跳转。
-      _openFork(outcome, messenger, null);
-      compose?.call(withoutAppNotes(item.text));
-    } finally {
-      if (mounted) _clearBuiltRows(() => _forkingId = null);
-    }
+  /// 编辑后重发:只把原文放回输入框。切点等到真正发出时才发生,在那之前
+  /// 这条消息之后的内容都还留在对话里。
+  void _beginEdit(UserChatItem item) {
+    final edit = widget.onEditPrompt;
+    if (edit == null || _forkingId != null || _regeneratingId != null) return;
+    edit(item.seq, withoutAppNotes(item.text));
   }
 
   Future<void> _recordVersion(HostRef host, UserChatItem prompt, ForkOutcome outcome, {bool edited = false}) => ref
@@ -1632,7 +1615,7 @@ class _ChatListState extends ConsumerState<ChatList> with SingleTickerProviderSt
       attachments: item.images.isEmpty && item.files.isEmpty
           ? null
           : SentAttachments.echoed(sessionId: widget.sessionId, images: item.images, files: item.files),
-      onEdit: widget.onEditPrompt == null ? null : () => _editPrompt(item),
+      onEdit: widget.onEditPrompt == null ? null : () => _beginEdit(item),
       onQuote: widget.onQuote == null ? null : _quote,
     );
     if (!_hasVersions) return bubble;

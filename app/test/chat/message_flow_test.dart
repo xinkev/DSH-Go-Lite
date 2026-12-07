@@ -373,8 +373,9 @@ void main() {
       await pumpFrames(tester);
       await tester.tap(find.widgetWithText(SettingsTile, '编辑后重发'));
       await pumpFrames(tester);
-      expect(harness.controllers['s1']!.edited, [1]);
-      expect(_container(tester).read(currentSessionProvider), 'fork-session');
+      // Quoted text is split back into the composer right away; the cut waits.
+      expect(harness.controllers['s1']!.edited, isEmpty);
+      expect(_container(tester).read(currentSessionProvider), 's1');
       expect(_composerTexts(tester), contains('那为什么会重试？'));
       expect(find.descendant(of: find.byType(QuoteChip), matching: find.text('第一次在 30 秒时超时')), findsOneWidget);
     });

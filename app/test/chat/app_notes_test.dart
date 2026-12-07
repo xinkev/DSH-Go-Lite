@@ -73,8 +73,9 @@ void main() {
     expect(edit, findsOneWidget);
     await tester.tap(edit);
     await pumpFrames(tester);
-    expect(chat.edited, [1]);
-    expect(harness.controllers, contains('fork-session'));
+    // 切点等到发送才发生;输入框里只有用户说过的话。
+    expect(chat.edited, isEmpty);
+    expect(harness.controllers, isNot(contains('fork-session')));
     final field = tester.widget<TextField>(
       find.descendant(of: find.byType(Composer), matching: find.byType(TextField)),
     );

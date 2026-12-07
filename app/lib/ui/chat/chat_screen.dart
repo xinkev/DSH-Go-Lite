@@ -26,6 +26,7 @@ import '../../state/chat_state.dart';
 import '../../state/commands_state.dart';
 import '../../state/compose_inbox.dart';
 import '../../state/composer_insert.dart';
+import '../../state/pending_edit.dart';
 import '../../state/phone_skill_use.dart';
 import '../../state/composer_quote.dart';
 import '../../state/connection_state.dart';
@@ -320,6 +321,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
     _dismissedSlashText = null;
     _saveDraft();
     _draftKey = key;
+    // 换了对话:那条等着改写的消息不再算数(已经取走的发送不受影响)。
+    ref.read(pendingEditProvider.notifier).clear();
     _spoken = null;
     setState(() => _showDraft(ref.read(draftStoreProvider).drafts[key]));
   }
@@ -733,6 +736,12 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
     _saveDraft();
   }
 
+  /// 编辑后重发:把原文放回输入框。切点记下来,发送时才真的发生。
+  void _beginEdit(int seq, String text) {
+    ref.read(pendingEditProvider.notifier).start(_draftKey, seq);
+    _compose(text);
+  }
+
   Future<bool> _sendVersionPrompt(
     ChatController chat,
     String sessionId,
@@ -741,6 +750,29 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
     required List<DraftAttachment> attachments,
     SendMode mode = SendMode.now,
   }) async {
+    // 一条等着改写的消息:先按它切,再在新分支里把这次发送送出去,所以发出
+    // 之前,它之后的内容一直留着。
+    if (ref.read(pendingEditProvider.notifier).take(sessionId) case final edit?) {
+      final cut = await chat.forkBeforeSeq(edit.promptSeq);
+      if (cut == null) return false;
+      await ref.read(replyVersionsProvider.notifier).recordFork(
+        ref.read(activeHostProvider),
+        parentSessionId: sessionId,
+        parentPromptSeq: edit.promptSeq,
+        childSessionId: cut.sessionId,
+        edited: true,
+      );
+      unawaited(ref.read(sessionsProvider.notifier).refresh());
+      ref.read(currentSessionProvider.notifier).select(cut.sessionId);
+      return _sendVersionPrompt(
+        ref.read(chatProvider(cut.sessionId).notifier),
+        cut.sessionId,
+        text,
+        client,
+        attachments: attachments,
+        mode: mode,
+      );
+    }
     final host = ref.read(activeHostProvider);
     final index = ref.read(replyVersionsProvider).value;
     if (index == null || index.host != host || !index.needsPrompt(sessionId)) {
@@ -1589,7 +1621,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
                                 scrolledUnder: _scrolledUnder,
                                 onWithdraw: _withdraw,
                                 onSendNow: _sendNow,
-                                onEditPrompt: _compose,
+                                onEditPrompt: _beginEdit,
                                 onResend: _resend,
                                 onQuote: readOnly ? null : (passage) => _quote(sessionId, passage),
                                 onToast: _composerToast,

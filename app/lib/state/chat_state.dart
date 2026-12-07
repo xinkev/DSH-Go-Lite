@@ -2121,18 +2121,22 @@ class ChatController extends Notifier<ChatState> {
   /// prompt can be rewritten and sent again there (「重新回答」 sends it
   /// again as it was). Null on failure; [action] names what failed in the
   /// error banner.
-  Future<ForkOutcome?> forkBeforePrompt(UserChatItem item, {String? action}) async {
+  Future<ForkOutcome?> forkBeforePrompt(UserChatItem item, {String? action}) => forkBeforeSeq(item.seq, action: action);
+
+  /// Cuts the conversation just before the prompt at [seq]; everything from
+  /// that prompt on stays behind in this session.
+  Future<ForkOutcome?> forkBeforeSeq(int seq, {String? action}) async {
     final client = _client;
     if (client == null) return null;
     final operation = _ChatOperation(ref, client, _syncScope);
     if (!_currentOperation(operation)) return null;
-    var cut = forkPointBeforePrompt(_transcript.events, item.seq);
-    if (cut == null && item.seq > 0) {
+    var cut = forkPointBeforePrompt(_transcript.events, seq);
+    if (cut == null && seq > 0) {
       // The prompt opens the loaded window: read what came right before it.
       try {
-        final page = await client.history(sessionId, throughSeq: item.seq - 1, turnWindow: const TurnWindow(4, 2));
+        final page = await client.history(sessionId, throughSeq: seq - 1, turnWindow: const TurnWindow(4, 2));
         if (!_currentOperation(operation)) return null;
-        cut = forkPointBeforePrompt(page.events, item.seq);
+        cut = forkPointBeforePrompt(page.events, seq);
       } catch (e) {
         if (!_currentOperation(operation)) return null;
         state = state.copyWith(error: chatErrorText(e, action: appL10n.stateChatEarlierHistoryFailed));
