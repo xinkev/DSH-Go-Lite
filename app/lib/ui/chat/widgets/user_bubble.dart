@@ -11,7 +11,6 @@ import '../../theme/theme.dart';
 import '../mention/mention_chip.dart';
 import '../secret_mask.dart';
 import 'message_actions.dart';
-import 'message_selection.dart';
 import 'quote_chip.dart';
 
 /// 用户消息:**右对齐的软气泡**,比页面深一档,像"按进去"的。
@@ -19,8 +18,8 @@ import 'quote_chip.dart';
 /// 禁配:气泡底上只用主文字 / 次级文字;三级文字(4.32)与主色(4.22)
 /// 不过 AA。
 ///
-/// 长按气泡里的字就地选字([MessageSelection]);选区上的「更多」打开菜单:复制 /
-/// 选择文字 / 引用 / 编辑后重发([onEdit])。
+/// 长按气泡打开菜单:复制 / 选择文字 / 引用 / 编辑后重发([onEdit])。要选字
+/// 就选「选择文字」,选区在那张表里。
 ///
 /// 以引用块开头的消息(引用追问),引文画在气泡顶部([BubbleQuote]),
 /// 下面是正文;复制、选择文字、编辑拿到的仍是发出去的原文。
@@ -101,8 +100,8 @@ class UserBubble extends StatelessWidget {
     final shown = text;
     final (:quote, :body) = splitQuote(shown);
     final interactive = pendingLabel == null;
-    // Long-press selects in place. `@` references draw as chips; text with a
-    // credential stays a plain SecretText.
+    // Long-press opens the menu; text with a credential stays a plain
+    // SecretText, and `@` references draw as chips.
     Widget content = ReferenceText(quote == null ? shown : body, style: style, interactive: interactive);
     if (quote != null) {
       content = Column(
@@ -118,15 +117,26 @@ class UserBubble extends StatelessWidget {
 
     // Its own semantics node, carrying the text; a screen reader's long-press
     // opens the menu.
+    // One node reads the message and owns the long-press. A masked credential
+    // carries its own reveal button inside the text, so that bubble keeps its
+    // children instead of being read as one label.
+    final masked = maskSecrets(_shown, mark: '•');
+    final plain = masked == _shown;
     final bubble = Semantics(
       container: true,
       header: true,
+      label: plain ? masked : null,
+      excludeSemantics: plain,
       onLongPress: () => _menu(context),
       child: DecoratedBox(
         decoration: ShapeDecoration(color: surfaces.userBubble, shape: AppShape.bubble),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-          child: MessageSelection(text: _shown, onQuote: onQuote, onMore: () => _menu(context), child: content),
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onLongPress: () => _menu(context),
+            child: content,
+          ),
         ),
       ),
     );

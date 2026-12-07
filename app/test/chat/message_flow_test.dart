@@ -371,8 +371,6 @@ void main() {
 
       await tester.longPress(find.text('那为什么会重试？'));
       await pumpFrames(tester);
-      await tester.tap(find.widgetWithText(TextSelectionToolbarTextButton, '更多'));
-      await pumpFrames(tester);
       await tester.tap(find.widgetWithText(SettingsTile, '编辑后重发'));
       await pumpFrames(tester);
       expect(harness.controllers['s1']!.edited, [1]);
@@ -385,8 +383,6 @@ void main() {
   testWidgets('editing keeps the old question and restores it with the same arrows', (tester) async {
     final harness = await _pump(tester);
     await tester.longPress(find.text(_question));
-    await pumpFrames(tester);
-    await tester.tap(find.widgetWithText(TextSelectionToolbarTextButton, '更多'));
     await pumpFrames(tester);
     await tester.tap(find.widgetWithText(SettingsTile, '编辑后重发'));
     await pumpFrames(tester);
