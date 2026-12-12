@@ -73,9 +73,9 @@ dependencies:
   # Terminal emulator (VT parser, screen buffer, renderer) for the conversation
   # terminal page. MIT.
   xterm: ^4.0.0
-  # Forum (lib/forum): Discourse API calls (already a dependency of others),
-  # the post HTML reader (dart-lang, BSD-3) and RSA for User API Keys
-  # (already pulled in by dartssh2, MIT).
+  # HTTP for the share host and the market; the HTML reader (dart-lang,
+  # BSD-3); RSA (pointycastle) for User API Keys, already pulled in by
+  # dartssh2 (MIT).
   http: ^1.6.0
   html: ^0.15.6
   pointycastle: ^4.0.0

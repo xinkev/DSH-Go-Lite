@@ -6,11 +6,11 @@
 // ── For features ────────────────────────────────────────────────────────────
 //
 //   final router = ref.read(linkRouterProvider);
-//   final off = router.registerLinkHandler('forum', (uri) async {
+//   final off = router.registerLinkHandler('share', (uri) async {
 //     … ;
 //     return true; // took it; false → the calm 「无法打开这个链接」 toast
 //   });
-//   router.registerLinkHandler('forum/auth', …); // host + path prefix, longest wins
+//   router.registerLinkHandler('share/s', …); // host + path prefix, longest wins
 //   router.registerLinkHandler('example.com/s', …); // https: the URL's host
 //   router.registerFileHandler('dshgo', (file) async { … }); // file:// by extension
 //   router.registerFileFallback((file) async { … }); // files no extension claims
@@ -19,8 +19,7 @@
 //   router.context — a BuildContext under the home route (sheets, dialogs,
 //   toasts), null while the home shell isn't on screen.
 //
-// Reserved hosts: `share` (分享码, lib/share_code), `forum` (community login,
-// e.g. `dshgo://forum/auth?payload=…`), `open` (a page of the app,
+// Reserved hosts: `share` (分享码, lib/share_code), `open` (a page of the app,
 // links/page_links.dart), and the share host's own name for
 // hosted conversation links (`dshgo://go.dshtui.com/c/…`, the same as its
 // https links; registered by [LinkHost] itself, lib/ui/share_hosted/) and

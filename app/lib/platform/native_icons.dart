@@ -122,7 +122,6 @@ const _more = <String, IconData>{
   'notification': AppIcons.notifications,
   'send': AppIcons.send,
   'community': AppIcons.community,
-  'forum': AppIcons.forum,
   'feedback': AppIcons.feedback,
   'wechat': AppIcons.wechat,
   'qq': AppIcons.qq,

@@ -71,7 +71,6 @@ const _inTheHap = <LicenseEntry>[
 const _iconsAndData = <LicenseEntry>[
   LicenseEntryWithLineBreaks(<String>['Phosphor Icons'], _phosphorMit),
   LicenseEntryWithLineBreaks(<String>['Material Icons'], _materialIconsNotice + _apache2),
-  LicenseEntryWithLineBreaks(<String>['discourse-emojis'], _discourseEmojisMit),
 ];
 
 const _harmonyRuntimeNotice = '''
@@ -288,16 +287,6 @@ const _phosphorMit = '''
 MIT License
 
 Copyright (c) 2023 Phosphor Icons
-
-$_mitTerms''';
-
-/// discourse-emojis: the forum emoji names and aliases (`lib/forum/emoji_data.g.dart`, data
-/// only). The project ships no LICENSE file; its gemspec declares MIT.
-const _discourseEmojisMit = '''
-discourse-emojis (https://github.com/discourse/discourse-emojis)
-Discourse, author Joffrey Jaffeux
-
-Released under the MIT License (per discourse-emojis.gemspec):
 
 $_mitTerms''';
 

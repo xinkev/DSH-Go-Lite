@@ -477,7 +477,6 @@ abstract final class AppIcons {
   static const presetPtc = DshGlyphs.cards;
 
   // ── 论坛与社区 ──────────────────────────────────────────────
-  static const forum = DshGlyphs.chats;
   static const community = DshGlyphs.usersFour;
   static const newTopic = DshGlyphs.chatTeardropText;
   static const moved = DshGlyphs.folderArrowRight;

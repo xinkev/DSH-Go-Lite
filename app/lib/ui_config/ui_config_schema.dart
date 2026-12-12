@@ -146,7 +146,6 @@ abstract final class UiSchema {
     'agent-team',
     'cot-translation',
     'voice-input',
-    'forum',
     'ds-bot',
     'share-profile',
     'search',

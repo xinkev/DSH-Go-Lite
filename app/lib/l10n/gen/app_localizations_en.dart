@@ -3391,12 +3391,6 @@ class L10nEn extends L10n {
   String get catalogCommunitySharingSection => 'Community and sharing';
 
   @override
-  String get catalogForum => 'Forum';
-
-  @override
-  String get catalogForumSummary => 'Ask, share and meet others';
-
-  @override
   String get catalogBotSummary => 'Bot teams and group chats';
 
   @override
@@ -8469,7 +8463,7 @@ class L10nEn extends L10n {
 
   @override
   String get harmonyCredentialsClearBody =>
-      'Trying again won’t help. Clearing removes the API keys, DSH Remote sign-in, SSH passwords and private keys, and forum sign-in the app has saved, and you’ll need to enter them or sign in again. Links you’ve already shared stay up, but this phone can no longer delete them. Conversations and the host list stay. This can’t be undone.';
+      'Trying again won’t help. Clearing removes the API keys, DSH Remote sign-in, SSH passwords and private keys the app has saved, and you’ll need to enter them or sign in again. Links you’ve already shared stay up, but this phone can no longer delete them. Conversations and the host list stay. This can’t be undone.';
 
   @override
   String get harmonyCredentialsClearAction => 'Clear keys';
@@ -14835,419 +14829,16 @@ class L10nEn extends L10n {
   String get remoteHostedTtlForever => 'Forever';
 
   @override
-  String get remoteForumSignIn => 'Sign in to Forum';
-
-  @override
-  String get remoteForumSignInBenefits => 'Post, reply and like';
-
-  @override
-  String get remoteForumFinishSignIn => 'Finish signing in in your browser';
-
-  @override
   String get remoteReopenBrowser => 'Reopen browser';
-
-  @override
-  String get remoteForumSettings => 'Forum settings';
-
-  @override
-  String get remoteForumAccount => 'Forum account';
-
-  @override
-  String get remoteForumTopic => 'Topic';
-
-  @override
-  String get remoteForumLikesReceived => 'Likes received';
-
-  @override
-  String get remoteForumDaysVisited => 'Days visited';
-
-  @override
-  String get remoteForumNotifications => 'Notifications';
-
-  @override
-  String remoteForumUnreadCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count unread', one: '1 unread');
-    return '$_temp0';
-  }
-
-  @override
-  String get remoteForumErrAddress => 'Invalid address';
-
-  @override
-  String get remoteForumAddress => 'Forum address';
-
-  @override
-  String remoteForumDefaultAddress(String host) {
-    return 'Default: $host';
-  }
 
   @override
   String get remoteRestoreDefault => 'Restore default';
 
   @override
-  String get remoteForumUploadingImage => 'Uploading image…';
-
-  @override
-  String get remoteForumErrUploadImage => 'Couldn’t upload image';
-
-  @override
-  String get remoteForumTitleRequired => 'Add a title first';
-
-  @override
-  String get remoteForumCategoryRequired => 'Choose a category';
-
-  @override
-  String get remoteForumBodyRequired => 'Write something before sending';
-
-  @override
-  String remoteForumReplyCaption(String username, String title) {
-    return 'Reply to @$username · $title';
-  }
-
-  @override
-  String get remoteForumNewTopic => 'New topic';
-
-  @override
-  String get remoteForumTitle => 'Title';
-
-  @override
-  String get remoteForumComposerHint => 'Write something. Markdown supported.';
-
-  @override
-  String get remoteForumPublish => 'Publish';
-
-  @override
-  String get remoteForumImage => 'Image';
-
-  @override
-  String get remoteForumAttachShareCode => 'Attach share code';
-
-  @override
-  String get remoteForumPendingApproval => 'Submitted. Visible after approval.';
-
-  @override
-  String get remoteForumLatest => 'Latest';
-
-  @override
-  String get remoteForumTop => 'Top';
-
-  @override
-  String get remoteForumErrOpen => 'Couldn’t open Forum';
-
-  @override
-  String get remoteForumNoTopics => 'No topics yet';
-
-  @override
-  String get remoteForumPost => 'Post';
-
-  @override
-  String get remoteForum => 'Forum';
-
-  @override
-  String remoteForumNotificationsUnread(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Notifications, $count unread',
-      one: 'Notifications, 1 unread',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get remoteForumSearch => 'Search';
-
-  @override
-  String get remoteForumSearchHint => 'Search topics and posts';
-
-  @override
-  String get remoteForumSignedIn => 'Signed in to Forum';
-
-  @override
-  String get remoteForumSignInForNotifications => 'Sign in to see notifications';
-
-  @override
-  String get remoteForumErrNotifications => 'Couldn’t load notifications';
-
-  @override
-  String get remoteForumNoNotifications => 'No notifications yet';
-
-  @override
-  String get remoteForumMarkAllRead => 'Mark all read';
-
-  @override
-  String get remoteForumSomeone => 'Someone';
-
-  @override
-  String remoteForumNotificationMention(String who) {
-    return '$who mentioned you';
-  }
-
-  @override
-  String remoteForumNotificationGroupMention(String who) {
-    return '$who mentioned your group';
-  }
-
-  @override
-  String remoteForumNotificationReply(String who) {
-    return '$who replied to you';
-  }
-
-  @override
-  String remoteForumNotificationQuote(String who) {
-    return '$who quoted you';
-  }
-
-  @override
-  String remoteForumNotificationEdit(String who) {
-    return '$who edited your post';
-  }
-
-  @override
-  String remoteForumNotificationLikes(String who, int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$who and others ($count people) liked your post',
-      one: '$who liked your post',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String remoteForumNotificationLike(String who) {
-    return '$who liked your post';
-  }
-
-  @override
-  String remoteForumNotificationLikedPosts(String who, int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$who liked $count of your posts',
-      one: '$who liked 1 of your posts',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String remoteForumNotificationReaction(String who) {
-    return '$who reacted to your post';
-  }
-
-  @override
-  String remoteForumNotificationMessage(String who) {
-    return '$who sent you a private message';
-  }
-
-  @override
-  String remoteForumNotificationMessageInvite(String who) {
-    return '$who invited you to a private message';
-  }
-
-  @override
-  String remoteForumNotificationTopicInvite(String who) {
-    return '$who invited you to a topic';
-  }
-
-  @override
-  String remoteForumNotificationNewReply(String who) {
-    return '$who posted a new reply';
-  }
-
-  @override
-  String remoteForumNotificationNewTopic(String who) {
-    return '$who posted a new topic';
-  }
-
-  @override
-  String remoteForumNotificationLink(String who) {
-    return '$who linked to your post';
-  }
-
-  @override
-  String remoteForumNotificationBadge(String badge) {
-    return 'Earned the “$badge” badge';
-  }
-
-  @override
-  String remoteForumNotificationMoved(String who) {
-    return '$who moved your post';
-  }
-
-  @override
-  String get remoteForumBookmarkReminder => 'Bookmark reminder';
-
-  @override
-  String get remoteForumTopicReminder => 'Topic reminder';
-
-  @override
-  String get remoteForumPostApproved => 'Your post was approved';
-
-  @override
-  String get remoteForumAdminProblems => 'Forum has issues to resolve';
-
-  @override
-  String get remoteForumNewNotification => 'New notification';
-
-  @override
-  String get remoteForumUnread => 'Unread';
-
-  @override
-  String get remoteForumErrShareCode => 'Couldn’t open share code';
-
-  @override
-  String get remoteForumPoll => 'Poll';
-
-  @override
-  String get remoteForumVideo => 'Video';
-
-  @override
-  String get remoteForumEmbed => 'Embedded content';
-
-  @override
-  String get remoteForumVoteOnWeb => 'Vote on Web';
-
-  @override
-  String get remoteForumErrSearch => 'Couldn’t search';
-
-  @override
-  String remoteForumNoSearchResults(String term) {
-    return 'No results for “$term”';
-  }
-
-  @override
-  String get remoteForumBookmarkRemoved => 'Bookmark removed';
-
-  @override
-  String get remoteForumBookmarkAdded => 'Bookmarked';
-
-  @override
   String get remoteLinkCopied => 'Link copied';
 
   @override
-  String get remoteForumErrTopic => 'Couldn’t open this topic';
-
-  @override
-  String get remoteForumTopicClosed => 'Topic is closed';
-
-  @override
-  String get remoteForumReplyHint => 'Write a reply…';
-
-  @override
-  String get remoteForumSignInToReply => 'Sign in to reply';
-
-  @override
-  String remoteForumReplyTo(String username) {
-    return 'Reply to @$username';
-  }
-
-  @override
-  String get remoteForumPostDeleted => 'Post deleted';
-
-  @override
-  String get remoteForumPostHidden => 'Post hidden';
-
-  @override
-  String get remoteForumUnlike => 'Unlike';
-
-  @override
-  String get remoteForumLike => 'Like';
-
-  @override
-  String get remoteForumRemoveBookmark => 'Remove bookmark';
-
-  @override
-  String get remoteForumBookmark => 'Bookmark';
-
-  @override
-  String get remoteForumActionPinned => 'Pinned the topic';
-
-  @override
-  String get remoteForumActionUnpinned => 'Unpinned the topic';
-
-  @override
-  String get remoteForumActionClosed => 'Closed the topic';
-
-  @override
-  String get remoteForumActionReopened => 'Reopened the topic';
-
-  @override
-  String get remoteForumActionAutoClosed => 'Topic closed automatically';
-
-  @override
-  String get remoteForumActionAutoOpened => 'Topic opened automatically';
-
-  @override
-  String get remoteForumActionArchived => 'Archived the topic';
-
-  @override
-  String get remoteForumActionUnarchived => 'Unarchived the topic';
-
-  @override
-  String get remoteForumActionListed => 'Made the topic public';
-
-  @override
-  String get remoteForumActionUnlisted => 'Unlisted the topic';
-
-  @override
-  String get remoteForumActionSplit => 'Split the topic';
-
-  @override
-  String get remoteForumActionBanner => 'Made the topic a banner';
-
-  @override
-  String get remoteForumActionRemoveBanner => 'Removed the banner';
-
-  @override
-  String get remoteForumActionUpdated => 'Updated the topic';
-
-  @override
   String get remoteLoading => 'Loading';
-
-  @override
-  String get remoteForumJustNow => 'Just now';
-
-  @override
-  String remoteForumMinutesAgo(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count min ago', one: '1 min ago');
-    return '$_temp0';
-  }
-
-  @override
-  String remoteForumHoursAgo(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count h ago', one: '1 h ago');
-    return '$_temp0';
-  }
-
-  @override
-  String remoteForumDaysAgo(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count days ago', one: '1 day ago');
-    return '$_temp0';
-  }
-
-  @override
-  String remoteForumReplyCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count replies', one: '1 reply');
-    return '$_temp0';
-  }
-
-  @override
-  String remoteForumNewReplyCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count new replies', one: '1 new reply');
-    return '$_temp0';
-  }
-
-  @override
-  String get remoteForumNew => 'New';
-
-  @override
-  String remoteForumErrorRetry(String error) {
-    return '$error · Retry';
-  }
-
-  @override
-  String get remoteForumNoMore => 'No more';
 
   @override
   String get remoteHostKeyTrustTitle => 'Trust this host?';
@@ -15967,38 +15558,6 @@ class L10nEn extends L10n {
   }
 
   @override
-  String remoteForumCompactReplies(int count, String label) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$label replies', one: '$label reply');
-    return '$_temp0';
-  }
-
-  @override
-  String remoteForumCompactViews(int count, String label) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$label views', one: '$label view');
-    return '$_temp0';
-  }
-
-  @override
-  String remoteForumYearDate(int year, String month, int day) {
-    String _temp0 = intl.Intl.selectLogic(month, {
-      '1': 'Jan',
-      '2': 'Feb',
-      '3': 'Mar',
-      '4': 'Apr',
-      '5': 'May',
-      '6': 'Jun',
-      '7': 'Jul',
-      '8': 'Aug',
-      '9': 'Sep',
-      '10': 'Oct',
-      '11': 'Nov',
-      '12': 'Dec',
-      'other': '$month',
-    });
-    return '$_temp0 $day, $year';
-  }
-
-  @override
   String remoteHostedMonthDate(String month, int day) {
     String _temp0 = intl.Intl.selectLogic(month, {
       '1': 'Jan',
@@ -16037,14 +15596,6 @@ class L10nEn extends L10n {
     });
     return '$_temp0 $day, $year';
   }
-
-  @override
-  String remoteForumTenThousands(String value) {
-    return '$value × 10,000';
-  }
-
-  @override
-  String get remoteForumSemanticsSeparator => ', ';
 
   @override
   String remoteHostKeyVerifyCommand(String command) {
@@ -18340,25 +17891,13 @@ class L10nEn extends L10n {
   String get stateDiagnosticsExportFailed => 'Couldn’t export diagnostics bundle';
 
   @override
-  String get stateForumUnreachable => 'Can’t reach the forum';
-
-  @override
   String get stateSignInExpired => 'Sign-in expired. Sign in again.';
 
   @override
   String get stateForbidden => 'Permission denied';
 
   @override
-  String get stateForumContentMissing => 'Content not found or deleted';
-
-  @override
   String get stateTooManyActions => 'Too many actions. Try again later.';
-
-  @override
-  String get stateForumSendFailed => 'Couldn’t send';
-
-  @override
-  String get stateForumServerError => 'The forum is having trouble';
 
   @override
   String get stateBrowserOpenFailed => 'Couldn’t open the browser';

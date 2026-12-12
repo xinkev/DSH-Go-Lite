@@ -62,9 +62,9 @@ void main() {
       expect(first, [Uri.parse('dshgo://share/plugin?p=abc')]);
       expect(second, isEmpty);
 
-      await _nativeSends(tester, {'uri': 'dshgo://forum/auth?payload=x'});
+      await _nativeSends(tester, {'uri': 'dshgo://demo/auth?payload=x'});
       await tester.pump();
-      expect(first.last.host, 'forum');
+      expect(first.last.host, 'demo');
       expect(second.single.path, '/auth');
     });
 
@@ -97,11 +97,11 @@ void main() {
       final h = _Harness(tester);
       addTearDown(h.dispose);
       final seen = <String>[];
-      h.router.registerLinkHandler('forum', (uri) async {
-        seen.add('forum ${uri.path}');
+      h.router.registerLinkHandler('demo', (uri) async {
+        seen.add('demo ${uri.path}');
         return true;
       });
-      h.router.registerLinkHandler('forum/auth', (uri) async {
+      h.router.registerLinkHandler('demo/auth', (uri) async {
         seen.add('auth ${uri.queryParameters['payload']}');
         return true;
       });
@@ -109,16 +109,16 @@ void main() {
         seen.add('web ${uri.fragment}');
         return true;
       });
-      h.links.add(Uri.parse('dshgo://forum/auth?payload=p1'));
-      h.links.add(Uri.parse('dshgo://forum/t/42'));
+      h.links.add(Uri.parse('dshgo://demo/auth?payload=p1'));
+      h.links.add(Uri.parse('dshgo://demo/t/42'));
       h.links.add(Uri.parse('https://example.com/s#abc'));
-      h.links.add(Uri.parse('dshgo://forum/authors'));
+      h.links.add(Uri.parse('dshgo://demo/authors'));
       await tester.pump();
       expect(seen, isEmpty, reason: 'nothing before LinkHost attaches');
 
       await h.attach();
       await tester.pump();
-      expect(seen, ['auth p1', 'forum /t/42', 'web abc', 'forum /authors']);
+      expect(seen, ['auth p1', 'demo /t/42', 'web abc', 'demo /authors']);
       expect(h.toasts, isEmpty);
       await tester.pump(const Duration(seconds: 5));
     });
@@ -126,12 +126,12 @@ void main() {
     testWidgets('a cold-start link waits for a handler registered after attach', (tester) async {
       final h = _Harness(tester);
       addTearDown(h.dispose);
-      h.links.add(Uri.parse('dshgo://forum/auth?payload=late'));
+      h.links.add(Uri.parse('dshgo://demo/auth?payload=late'));
       await h.attach();
       await tester.pump(const Duration(seconds: 2));
       expect(h.toasts, isEmpty);
       Uri? got;
-      h.router.registerLinkHandler('forum', (uri) async {
+      h.router.registerLinkHandler('demo', (uri) async {
         got = uri;
         return true;
       });

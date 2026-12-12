@@ -34,7 +34,7 @@
 
 - JSON 是紧凑 UTF-8；校验和覆盖解压后的 JSON 字节，截断、改字都会被发现（「这个分享码不完整或已损坏」）。
 - `v` 是格式版本，当前 1；比 App 新的版本拒绝（「需要更新 dsh-go 才能打开」）。
-- 解压上限 1 MB（防压缩炸弹）。着陆页链接 ≤ 1800 字符时内联，二维码用 L 级纠错（> 600 字符）或 M 级，不放中心图标（理由见 community.md「二维码中心图标」）；更大的配置走文件或 Gist。
+- 解压上限 1 MB（防压缩炸弹）。着陆页链接 ≤ 1800 字符时内联，二维码用 L 级纠错（> 600 字符）或 M 级，不放中心图标；更大的配置走文件或 Gist。
 - `.dshgo` 文件和 Gist 里放同一个 code，外面包一层可读的头：`{"dshgo": 1, "kind": "profile", "name": "…", "code": "<code>"}`。一条解码路径。
 - 着陆页用 `DecompressionStream('deflate-raw')` 和 `crypto.subtle` 解同一个格式。Python（zlib + hashlib）生成的 code 在 Dart 测试里能解；Dart 生成的 code 用 Node 跑过着陆页脚本（手动验证，没进测试）。
 

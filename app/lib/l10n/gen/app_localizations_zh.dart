@@ -3223,12 +3223,6 @@ class L10nZh extends L10n {
   String get catalogCommunitySharingSection => '社区与分享';
 
   @override
-  String get catalogForum => '论坛';
-
-  @override
-  String get catalogForumSummary => '提问、分享、找同好';
-
-  @override
   String get catalogBotSummary => 'Bot 团队与群聊';
 
   @override
@@ -8016,7 +8010,7 @@ class L10nZh extends L10n {
 
   @override
   String get harmonyCredentialsClearBody =>
-      '重试没有用。清除后，App 保存的 API key、DSH Remote 登录、SSH 密码和私钥、论坛登录都会被删除，需要重新填写或登录。已发布的分享链接还在，但这台手机上删不掉了。对话和主机列表会保留。此操作无法撤销。';
+      '重试没有用。清除后，App 保存的 API key、DSH Remote 登录、SSH 密码和私钥都会被删除，需要重新填写或登录。已发布的分享链接还在，但这台手机上删不掉了。对话和主机列表会保留。此操作无法撤销。';
 
   @override
   String get harmonyCredentialsClearAction => '清除密钥';
@@ -14097,395 +14091,16 @@ class L10nZh extends L10n {
   String get remoteHostedTtlForever => '永久';
 
   @override
-  String get remoteForumSignIn => '登录论坛';
-
-  @override
-  String get remoteForumSignInBenefits => '发帖、回复、点赞';
-
-  @override
-  String get remoteForumFinishSignIn => '在浏览器里完成登录';
-
-  @override
   String get remoteReopenBrowser => '重新打开浏览器';
-
-  @override
-  String get remoteForumSettings => '论坛设置';
-
-  @override
-  String get remoteForumAccount => '论坛账号';
-
-  @override
-  String get remoteForumTopic => '话题';
-
-  @override
-  String get remoteForumLikesReceived => '获赞';
-
-  @override
-  String get remoteForumDaysVisited => '访问天数';
-
-  @override
-  String get remoteForumNotifications => '通知';
-
-  @override
-  String remoteForumUnreadCount(int count) {
-    return '$count 条未读';
-  }
-
-  @override
-  String get remoteForumErrAddress => '地址不对';
-
-  @override
-  String get remoteForumAddress => '论坛地址';
-
-  @override
-  String remoteForumDefaultAddress(String host) {
-    return '默认：$host';
-  }
 
   @override
   String get remoteRestoreDefault => '恢复默认';
 
   @override
-  String get remoteForumUploadingImage => '正在上传图片…';
-
-  @override
-  String get remoteForumErrUploadImage => '图片没传上去';
-
-  @override
-  String get remoteForumTitleRequired => '先写标题';
-
-  @override
-  String get remoteForumCategoryRequired => '选一个分类';
-
-  @override
-  String get remoteForumBodyRequired => '写点内容再发';
-
-  @override
-  String remoteForumReplyCaption(String username, String title) {
-    return '回复 @$username · $title';
-  }
-
-  @override
-  String get remoteForumNewTopic => '新话题';
-
-  @override
-  String get remoteForumTitle => '标题';
-
-  @override
-  String get remoteForumComposerHint => '写点什么，支持 Markdown';
-
-  @override
-  String get remoteForumPublish => '发布';
-
-  @override
-  String get remoteForumImage => '图片';
-
-  @override
-  String get remoteForumAttachShareCode => '附上分享码';
-
-  @override
-  String get remoteForumPendingApproval => '已提交，审核后可见';
-
-  @override
-  String get remoteForumLatest => '最新';
-
-  @override
-  String get remoteForumTop => '热门';
-
-  @override
-  String get remoteForumErrOpen => '没能打开论坛';
-
-  @override
-  String get remoteForumNoTopics => '还没有话题';
-
-  @override
-  String get remoteForumPost => '发帖';
-
-  @override
-  String get remoteForum => '论坛';
-
-  @override
-  String remoteForumNotificationsUnread(int count) {
-    return '通知，$count 条未读';
-  }
-
-  @override
-  String get remoteForumSearch => '搜索';
-
-  @override
-  String get remoteForumSearchHint => '搜索话题和帖子';
-
-  @override
-  String get remoteForumSignedIn => '已登录论坛';
-
-  @override
-  String get remoteForumSignInForNotifications => '登录后查看通知';
-
-  @override
-  String get remoteForumErrNotifications => '没能读取通知';
-
-  @override
-  String get remoteForumNoNotifications => '还没有通知';
-
-  @override
-  String get remoteForumMarkAllRead => '全部已读';
-
-  @override
-  String get remoteForumSomeone => '有人';
-
-  @override
-  String remoteForumNotificationMention(String who) {
-    return '$who 提到了你';
-  }
-
-  @override
-  String remoteForumNotificationGroupMention(String who) {
-    return '$who 提到了你所在的群组';
-  }
-
-  @override
-  String remoteForumNotificationReply(String who) {
-    return '$who 回复了你';
-  }
-
-  @override
-  String remoteForumNotificationQuote(String who) {
-    return '$who 引用了你';
-  }
-
-  @override
-  String remoteForumNotificationEdit(String who) {
-    return '$who 编辑了你的帖子';
-  }
-
-  @override
-  String remoteForumNotificationLikes(String who, int count) {
-    return '$who 等 $count 人赞了你';
-  }
-
-  @override
-  String remoteForumNotificationLike(String who) {
-    return '$who 赞了你';
-  }
-
-  @override
-  String remoteForumNotificationLikedPosts(String who, int count) {
-    return '$who 赞了你的 $count 个帖子';
-  }
-
-  @override
-  String remoteForumNotificationReaction(String who) {
-    return '$who 回应了你';
-  }
-
-  @override
-  String remoteForumNotificationMessage(String who) {
-    return '$who 发来私信';
-  }
-
-  @override
-  String remoteForumNotificationMessageInvite(String who) {
-    return '$who 邀请你加入私信';
-  }
-
-  @override
-  String remoteForumNotificationTopicInvite(String who) {
-    return '$who 邀请你参与话题';
-  }
-
-  @override
-  String remoteForumNotificationNewReply(String who) {
-    return '$who 发了新回复';
-  }
-
-  @override
-  String remoteForumNotificationNewTopic(String who) {
-    return '$who 发了新话题';
-  }
-
-  @override
-  String remoteForumNotificationLink(String who) {
-    return '$who 链接了你的帖子';
-  }
-
-  @override
-  String remoteForumNotificationBadge(String badge) {
-    return '获得徽章「$badge」';
-  }
-
-  @override
-  String remoteForumNotificationMoved(String who) {
-    return '$who 移动了你的帖子';
-  }
-
-  @override
-  String get remoteForumBookmarkReminder => '书签提醒';
-
-  @override
-  String get remoteForumTopicReminder => '话题提醒';
-
-  @override
-  String get remoteForumPostApproved => '你的帖子已通过审核';
-
-  @override
-  String get remoteForumAdminProblems => '论坛有待处理的问题';
-
-  @override
-  String get remoteForumNewNotification => '新通知';
-
-  @override
-  String get remoteForumUnread => '未读';
-
-  @override
-  String get remoteForumErrShareCode => '没能打开分享码';
-
-  @override
-  String get remoteForumPoll => '投票';
-
-  @override
-  String get remoteForumVideo => '视频';
-
-  @override
-  String get remoteForumEmbed => '嵌入内容';
-
-  @override
-  String get remoteForumVoteOnWeb => '去网页版投票';
-
-  @override
-  String get remoteForumErrSearch => '没能搜索';
-
-  @override
-  String remoteForumNoSearchResults(String term) {
-    return '没有找到「$term」';
-  }
-
-  @override
-  String get remoteForumBookmarkRemoved => '已取消书签';
-
-  @override
-  String get remoteForumBookmarkAdded => '已加入书签';
-
-  @override
   String get remoteLinkCopied => '已复制链接';
 
   @override
-  String get remoteForumErrTopic => '没能打开这个话题';
-
-  @override
-  String get remoteForumTopicClosed => '话题已关闭';
-
-  @override
-  String get remoteForumReplyHint => '写回复…';
-
-  @override
-  String get remoteForumSignInToReply => '登录后回复';
-
-  @override
-  String remoteForumReplyTo(String username) {
-    return '回复 @$username';
-  }
-
-  @override
-  String get remoteForumPostDeleted => '帖子已删除';
-
-  @override
-  String get remoteForumPostHidden => '帖子已被隐藏';
-
-  @override
-  String get remoteForumUnlike => '取消点赞';
-
-  @override
-  String get remoteForumLike => '点赞';
-
-  @override
-  String get remoteForumRemoveBookmark => '取消书签';
-
-  @override
-  String get remoteForumBookmark => '书签';
-
-  @override
-  String get remoteForumActionPinned => '置顶了话题';
-
-  @override
-  String get remoteForumActionUnpinned => '取消了置顶';
-
-  @override
-  String get remoteForumActionClosed => '关闭了话题';
-
-  @override
-  String get remoteForumActionReopened => '重新开放了话题';
-
-  @override
-  String get remoteForumActionAutoClosed => '话题已自动关闭';
-
-  @override
-  String get remoteForumActionAutoOpened => '话题已自动开放';
-
-  @override
-  String get remoteForumActionArchived => '归档了话题';
-
-  @override
-  String get remoteForumActionUnarchived => '取消了归档';
-
-  @override
-  String get remoteForumActionListed => '公开了话题';
-
-  @override
-  String get remoteForumActionUnlisted => '隐藏了话题';
-
-  @override
-  String get remoteForumActionSplit => '拆分了话题';
-
-  @override
-  String get remoteForumActionBanner => '设为横幅';
-
-  @override
-  String get remoteForumActionRemoveBanner => '取消了横幅';
-
-  @override
-  String get remoteForumActionUpdated => '更新了话题';
-
-  @override
   String get remoteLoading => '正在加载';
-
-  @override
-  String get remoteForumJustNow => '刚刚';
-
-  @override
-  String remoteForumMinutesAgo(int count) {
-    return '$count 分钟前';
-  }
-
-  @override
-  String remoteForumHoursAgo(int count) {
-    return '$count 小时前';
-  }
-
-  @override
-  String remoteForumDaysAgo(int count) {
-    return '$count 天前';
-  }
-
-  @override
-  String remoteForumReplyCount(int count) {
-    return '$count 回复';
-  }
-
-  @override
-  String remoteForumNewReplyCount(int count) {
-    return '$count 条新回复';
-  }
-
-  @override
-  String get remoteForumNew => '新';
-
-  @override
-  String remoteForumErrorRetry(String error) {
-    return '$error · 重试';
-  }
-
-  @override
-  String get remoteForumNoMore => '没有更多了';
 
   @override
   String get remoteHostKeyTrustTitle => '信任这台主机？';
@@ -15185,23 +14800,6 @@ class L10nZh extends L10n {
   }
 
   @override
-  String remoteForumCompactReplies(int count, String label) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$label 回复');
-    return '$_temp0';
-  }
-
-  @override
-  String remoteForumCompactViews(int count, String label) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$label 浏览');
-    return '$_temp0';
-  }
-
-  @override
-  String remoteForumYearDate(int year, String month, int day) {
-    return '$year年$month月$day日';
-  }
-
-  @override
   String remoteHostedMonthDate(String month, int day) {
     return '$month 月 $day 日';
   }
@@ -15210,14 +14808,6 @@ class L10nZh extends L10n {
   String remoteHostedYearDate(int year, String month, int day) {
     return '$year 年 $month 月 $day 日';
   }
-
-  @override
-  String remoteForumTenThousands(String value) {
-    return '$value万';
-  }
-
-  @override
-  String get remoteForumSemanticsSeparator => '，';
 
   @override
   String remoteHostKeyVerifyCommand(String command) {
@@ -17338,25 +16928,13 @@ class L10nZh extends L10n {
   String get stateDiagnosticsExportFailed => '没能导出诊断包';
 
   @override
-  String get stateForumUnreachable => '没能连上论坛';
-
-  @override
   String get stateSignInExpired => '登录已失效，请重新登录';
 
   @override
   String get stateForbidden => '没有权限';
 
   @override
-  String get stateForumContentMissing => '内容不存在或已删除';
-
-  @override
   String get stateTooManyActions => '操作太频繁，稍后再试';
-
-  @override
-  String get stateForumSendFailed => '没能发出去';
-
-  @override
-  String get stateForumServerError => '论坛暂时出了问题';
 
   @override
   String get stateBrowserOpenFailed => '没能打开浏览器';

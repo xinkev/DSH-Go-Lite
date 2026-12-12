@@ -59,7 +59,7 @@ Shows your DeepSeek account or API key and balance; tap it to open your account.
 ## Help and about
 
 - **Help**: takes "what can this app do" to a new chat, where the AI answers from this guide. Not shown in Web mode.
-- **Community**: chat groups and the forum.
+- **Community**: chat groups.
 - **Diagnostics**: inspect the environment, export a bundle, or enable **Automatic failure analysis** (off by default); see [FAQ](11-faq.md).
 - **About DSH Go**:
   - **Version**: the app version, such as 0.9.2 (10251234), with the build number in parentheses. When there's a new version, this row on the Settings page says **Update available**.
