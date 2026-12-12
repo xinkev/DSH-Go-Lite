@@ -68,7 +68,6 @@ Flutter Dart ── MethodChannel ──> Swift（DshPlugin / EngineChannel）
 | `runtime/` | 引擎运行时：构建脚本、锁定补丁、桥、boot/direct 启动、iOS 特化与测试 | `build-runtime.sh`、`patches/series`、`bridge/`、`ios/` | Android 产物在 `runtime/out/<abi>/`；iOS 构建输出不入库 |
 | `services/share-worker/` | Cloudflare Worker：分享链接、下载、市场/工坊、统计 | `src/index.ts` | sparse-checkout 外 |
 | `market/` | 插件市场目录源码（schema/审核/构建） | `scripts/check.mjs` | sparse-checkout 外 |
-| `infra/forum/` | Discourse 部署配置 | `containers/app.yml` | sparse-checkout 外 |
 | `site/` | 官网与分享页静态站 | `home/`、`share/` | sparse-checkout 外 |
 | `tooling/` | 构建/发版/真机脚本与 Python 工具 | `build-apk.sh`、`dev-run.sh`、`release_assets.py` | |
 | `app/ohos/` | 鸿蒙 ArkTS 宿主工程（Ability、通道插件、运行时、桌面卡片） | `entry/src/main/ets/entryability/EntryAbility.ets` | Android 不读；§3B |
@@ -112,7 +111,7 @@ HomeShell = [ChatScreen] + [SessionsDrawer 左] + [QuickPanel 右] + [SystemEntr
 | 内容功能 | `tavern/`（酒馆） `bots/` `companion/` `pets/` `star/` | 酒馆页、机器人、伙伴小屋、桌宠、Star 提示 |
 | 工具 | `phone/` `terminal/` `files/` `workspace/` `agents/` `notify/` `update/` | 手机操控/审批页、终端、文件、工作区、子代理、通知、更新 |
 | 分享/外观 | `share/` `share_code/` `share_hosted/` `wallpaper/` `launch/` `theme/` `common/` `features/` | 分享、壁纸、开屏、设计系统（`theme/` 主要 import l10n；个别文件 import `common/`，已有 theme↔common 循环）、功能目录 |
-| 其他 | `forum/` `community/` | 论坛、社区 |
+| 其他 | `community/` | 社区 |
 
 > 路由是**分散的**：页面自己 `Navigator.of(context).push(...)`（ui 下 168 处、106 个文件，其中 `MaterialPageRoute` 155 处），
 > 只有深链（`app/lib/links/page_links.dart`）和设置索引（`settings/index/spots.dart`）有集中表。
@@ -160,7 +159,7 @@ HomeShell = [ChatScreen] + [SessionsDrawer 左] + [QuickPanel 右] + [SystemEntr
 | `share_code/` `share_hosted/` | 分享码/对话导出（打码）；加密托管链接 | `conversation_redact.dart`、`hosted_client.dart` |
 | `remote/` | 远程 UI 侧：链路状态、网络监测、WebRTC peer、SSH 转发 | `relay/webrtc_peer.dart`、`ssh/local_forward.dart` |
 | `tavern/` `companion/` `pets/` | 酒馆逻辑、伙伴小屋、桌宠 overlay 桥 | 各自 `*_state.dart`/`*_bridge.dart` |
-| `links/` `launch/` `notify/` `voice/` `usage/` `performance/` `wallpaper/` `forum/` `workshop/` | 深链、开屏、通知、语音、用量、性能、壁纸、论坛、工坊 | 各自通道/服务 |
+| `links/` `launch/` `notify/` `voice/` `usage/` `performance/` `wallpaper/` `workshop/` | 深链、开屏、通知、语音、用量、性能、壁纸、工坊 | 各自通道/服务 |
 | `dev/` | 开发探针入口（不进发行包） | `runtime_probe_main.dart` 等 |
 
 > **ui.json 现状**：内核/解析/schema 齐全，但当前只有 4 处真正接线——

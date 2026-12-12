@@ -189,16 +189,6 @@ Libraries.dev metal-fx, translated to Flutter GLSL.
 | 用途 | 不打扰模式特权进程的 `app_process` 入口 |
 | 文件 | `app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/phone/background/PrivilegedDisplayEntry.kt` |
 
-### discourse_docker（MIT）
-
-| 项 | 内容 |
-|---|---|
-| 项目 | discourse_docker，https://github.com/discourse/discourse_docker |
-| 版权人 | Copyright (c) 2018 Civilized Discourse Construction Kit, Inc. |
-| 许可 | MIT |
-| 用途 | 社区论坛的容器配置，基于官方 `samples/standalone.yml` 改写 |
-| 文件 | `infra/forum/containers/app.yml`、`infra/forum/containers/app.reverse-proxy.yml` |
-
 ### SillyTavern（AGPL-3.0）
 
 | 项 | 内容 |
@@ -238,16 +228,6 @@ Libraries.dev metal-fx, translated to Flutter GLSL.
 | 用途 | 桌面快捷方式与快速设置磁贴的图标；按自适应图标画布缩放、居中 |
 
 均在 `app/android/app/src/main/res/drawable/` 下：`ic_shortcut_chat_glyph.xml`（`chat_bubble_outline_rounded`）、`ic_shortcut_new_chat_glyph.xml`（`add_comment_outlined`）、`ic_shortcut_voice_glyph.xml`（`mic_none_rounded`）、`ic_tile_new_chat.xml`（`add_comment_outlined`）、`ic_pet_mic.xml`（`mic_none_rounded`）、`ic_pet_send.xml`（`arrow_upward_rounded`）。鸿蒙的 `app/ohos/entry/src/main/resources/{base,dark}/media/shortcut_{new_chat,voice}_foreground.png` 由其中的 `ic_shortcut_new_chat_glyph.xml`、`ic_shortcut_voice_glyph.xml` 渲染（`tooling/ohos/make-launcher-icons.py`）。
-
-### discourse-emojis（MIT）
-
-| 项 | 内容 |
-|---|---|
-| 项目 | discourse-emojis，https://github.com/discourse/discourse-emojis |
-| 版权人 | Discourse（gemspec 作者 Joffrey Jaffeux） |
-| 许可 | MIT（见其 `discourse-emojis.gemspec`） |
-| 用途 | 论坛表情的名称与别名表，只用数据，不含图片 |
-| 文件 | `app/lib/forum/emoji_data.g.dart`，由 `infra/forum/tools/gen_emoji_table.py` 从 `dist/emojis.json`、`dist/aliases.json` 生成 |
 
 ### jQuery 3.7.1（MIT）
 
@@ -406,12 +386,9 @@ Copyright (c) 2026 DeepSeek                                    (DeepSeek Harness
 Copyright (c) 2026 DSH Remote contributors                     (ds-harness-remote)
 Copyright (c) 2026 qiannianhuanxiang                           (DSHA)
 Copyright (c) 2026 Jakub Antalik                               (Libraries.dev)
-Copyright (c) 2018 Civilized Discourse Construction Kit, Inc.  (discourse_docker)
 Copyright (c) 2023 Phosphor Icons                              (Phosphor Icons)
 Copyright (c) 2021 RikkaW                                      (Shizuku-API)
 ```
-
-discourse-emojis 上游未附 LICENSE 文件与版权行，按其 gemspec 声明的 MIT 使用。
 
 ```text
 MIT License

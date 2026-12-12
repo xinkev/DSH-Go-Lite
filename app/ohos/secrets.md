@@ -1,6 +1,6 @@
 # 鸿蒙本机凭据：数据通道、显式恢复与密文仓库
 
-五处默认存储（remote、forum、settings、provider keys、hosted links）通过
+四处默认存储（remote、settings、provider keys、hosted links）通过
 `AppSecureStorage` 选择平台。`Platform.operatingSystem == 'ohos'` 且没有显式注入
 `FlutterSecureStorage` 时使用 `dsh/secrets`；其他平台和已有测试注入继续调用原
 `FlutterSecureStorage`。不替换该依赖的全局 platform instance，不实现本应用没有使用的
@@ -97,7 +97,7 @@ Android 和显式注入存储不提供这个 OH 恢复入口，不调用原插�
 调用协议，不代替 UI 真实的用户确认。
 
 恢复前后都让内存持有者放手，防止旧值写回：`hostedLinksProvider`（任何改动都重写整个
-列表）、`relayBackendProvider`（token 轮换写回）、`forumAuthProvider`（会话和密钥对）。
+列表）、`relayBackendProvider`（token 轮换写回）。
 `settingsProvider` 只重读 API key 和 provider id，因为失效它会让整个应用回到启动页。
 五个 store 本身没有缓存。不自动重试旧的编辑提交，也不把内存里的凭据再保存回来。
 
@@ -127,7 +127,7 @@ alias；密文已清但 HUKS 删除失败则返回 `secrets_recovery_failed`，�
 ### 恢复时要对照的内存持有者
 
 `AppSecureStorage` 本身没有值缓存；`SecureSecretStore`、`SecureProviderKeyVault`、
-`SecureHostedLinkStore`、`SecureForumStore` 都是直接读写包装，重新创建这些包装不足以
+`SecureHostedLinkStore` 也是直接读写包装，重新创建这些包装不足以
 清除上层已持有的秘密。原生队列只串行化已经进入通道的操作，不能撤销稍后由旧 Dart
 状态构造的 `_save`、登录回调或远端请求。下表写于 `CredentialRecovery` 之前（基于
 718c06a），改恢复流程时逐项对照，现状见表后：
@@ -136,7 +136,6 @@ alias；密文已清但 HUKS 删除失败则返回 `secrets_recovery_failed`，�
 | --- | --- |
 | `settingsProvider` / `SettingsController`（`state/settings_state.dart`） | `state.apiKey`、`customProviderIds`；新生命周期通过 `_load()` 从空库读回。既有 `_load` 私有，没有公开的恢复重载方法；不能把旧 state 再调用 `setApiKey` 保存。 |
 | `hostedLinksProvider` / `HostedLinksController`（`share_hosted/hosted_links_state.dart`） | `links` 含分享解密 key 和删除 token；取消原实例 timers，并收束已有 `_load`、`_save`、`_commit`，新实例从空库加载。只改 loaded 标志或重建 store 不够；旧删除回调不能再把旧列表保存回来。 |
-| `forumAuthProvider` / `ForumAuthController`（`forum/forum_auth.dart`） | `state.credentials` 以及私有 `_keys` RSA 对；当前 `build()` 未清 `_keys`，不能假定一次 invalidate 就清空。需要明确清字段或保证新控制器实例，同时使旧 `_restore`/授权回调失效。不要用会远端revoke的 `signOut` 冒充纯本地清理。 |
 | `relayBackendProvider` / `relayAccountProvider`（`state/hosts_state.dart`、`packages/dsh_remote/.../remote_account.dart`） | 后端有 `_identity`、`_credentials`、`_pins` 与 `_credentialWrites`；关闭连接并重新创建实例，收束旧异步凭据写入。现有 `close()` 仅关闭连接/API，不证明上述写队列已停止或所有缓存已擦除。 |
 | `hostLinkProvider(host)`、`remoteConnectionProvider(host)`（`state/connection_state.dart`） | 已建SSH/relay连接及正在认证的连接持有旧凭据；须关闭/失效，再从SecureSecretStore读取。SSH配置仍由 `HostsController` 的SharedPreferences加载，不能删除主机地址、用户名与配置。 |
 | `readListCredentialEpochProvider.notifier.advance()`（`state/read_list_epoch.dart`） | 现有凭据变化失效入口；恢复完成需推进此代际以失效相关读取身份，但这一步不会清空上面那些独立缓存。 |
@@ -153,8 +152,8 @@ alias；密文已清但 HUKS 删除失败则返回 `secrets_recovery_failed`，�
 若主线选择重新启动应用或替换整个ProviderContainer，同样要先收束旧实例的异步写入。
 这些是恢复流程的验收条件，Dart 没有全局缓存清理 API。
 
-表后现状：`CredentialRecovery` 在恢复前后都推进代际并失效 hosted links、relay 和论坛，
-`ForumAuthController.build()` 已清 `_keys`，`settingsProvider` 用公开的
+表后现状：`CredentialRecovery` 在恢复前后都推进代际并失效 hosted links 和 relay，
+`settingsProvider` 用公开的
 `reloadCredentials` 重读；SSH 和本地连接没有在恢复时关闭。`apiKey` 变空会清引擎那份，
 这是上一节写明的现行选择，对话框也说了会清哪些内容。
 

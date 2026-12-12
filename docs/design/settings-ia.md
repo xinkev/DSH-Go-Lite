@@ -1104,7 +1104,7 @@ class SettingSpot {
 | 旧 id | 打开 | 说明 |
 |---|---|---|
 | `settings` `appearance` `shared-links` `engine-settings` `all-features` `background` `pets` | 同一页 | `pets` 的父页从主题改成首页；`engine-settings` 页标题改为引擎参数 |
-| `schedules` `cordis` `agent-team` `forum` `community` `ds-bot` `workspaces` `plugins` | 不变 | 仍在全部功能 |
+| `schedules` `cordis` `agent-team` `community` `ds-bot` `workspaces` `plugins` | 不变 | 仍在全部功能 |
 | `permission` `models` `phone` `remote` | 同一页 | 全部功能里改成「设置」快捷卡 |
 | `agent-presets` `subagent-settings` `agent-loop` `shell-settings` `web-search` `plugin-inventory` `notifications` `account` `engine` `diagnostics` | 同一页 | 离开全部功能，从 `catalogPageLinks` 搬进索引 |
 | `general` | **界面页，高亮「网页版」一节** | 原通用设置拆了；上传对话日志去隐私与分享 |

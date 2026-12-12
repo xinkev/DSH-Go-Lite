@@ -28,7 +28,6 @@ A fork of DSH Go with the community and entertainment features removed, and the 
 | Phone control (screen reading, taps) | yes | yes |
 | Themes, icons, 中文 and English | yes | yes |
 | Pets and companions | yes | no |
-| Forum and community pages | yes | no |
 | DS Bot | yes | no |
 | Media generation | yes | no |
 | Voice input and live captions (sherpa) | yes | no |
